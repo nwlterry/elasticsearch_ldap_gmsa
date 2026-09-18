@@ -1,3 +1,12 @@
+## Layout
+
+```
+docs/discussion_01.md
+docs/discussion_02.md
+GROUP.md
+README.md          # primary runbook (service account vs gMSA)
+```
+
 **Elasticsearch 8.x on RHEL 8/9 does not natively support Microsoft gMSA (Group Managed Service Account) for the LDAP/Active Directory realm bind account with automatic password renewal.** The LDAP realm (and the `active_directory` realm) always uses **simple bind** with a static `bind_dn` + password (or `secure_bind_password`). There is no built-in support for SASL/GSSAPI/Kerberos/DIGEST-MD5 bind methods for the server-side search bind, nor for dynamic credential retrieval.
 
 gMSA is a Windows-centric feature: the password rotates automatically (default every 30 days) and is retrievable only by authorized principals via the `msDS-ManagedPassword` attribute (over LDAPS). On Linux there is no official Microsoft client to fetch and inject the clear-text password into an application like Elasticsearch's Java LDAP client.
